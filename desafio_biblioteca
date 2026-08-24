@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <string.h>
+
+typedef struct
+{
+    int codigo;
+    char titulo[100];
+    char status[15]; 
+} Livro;
+
+
+void alterarStatus(Livro *livro)
+{
+    strcpy(livro->status, "Emprestado");
+}
+
+int main()
+{
+
+    Livro l1;
+    l1.codigo = 202;
+    strcpy(l1.titulo, "Escuridão total sem estrelas");
+    strcpy(l1.status, "Disponivel");
+
+
+    printf("Antes: Livro: %s\n", l1.titulo);
+    printf("Status: %s\n", l1.status);
+    printf("------------------------------------\n");
+    alterarStatus(&l1);
+
+    printf("Depois: Livro: %s\n", l1.titulo);
+    printf("Status: %s\n", l1.status);
+    return 0;
+}
